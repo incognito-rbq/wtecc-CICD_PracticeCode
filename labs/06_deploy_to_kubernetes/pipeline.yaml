@@ -78,6 +78,7 @@ spec:
         kind: ClusterTask
       params:
       - name: SCRIPT
-        value: "oc create deployment {name} --image={image-name}"
+        value: "oc create deployment  $(params.app-name) --image=$(params.build-image)"
       runAfter:
         - build
+
